@@ -9,7 +9,6 @@ from backend.rooms import router as rooms_router
 from backend.bookings import router as bookings_router
 
 
-Base.metadata.create_all(bind=engine)
 
 
 app = FastAPI(

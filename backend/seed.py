@@ -10,7 +10,7 @@ from backend.auth import hash_password
 
 
 def seed():
-    Base.metadata.create_all(bind=engine)
+
 
     accounts = [
         {

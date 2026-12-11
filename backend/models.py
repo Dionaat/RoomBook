@@ -56,7 +56,11 @@ class Room(Base):
     name: Mapped[str] = mapped_column(String(100))
     building: Mapped[str] = mapped_column(String(100))
     capacity: Mapped[int] = mapped_column()
-
+    equipment: Mapped[str] = mapped_column(
+        String(255),
+        default="Не указано",
+        server_default="Не указано"
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime, default=utc_now
     )
