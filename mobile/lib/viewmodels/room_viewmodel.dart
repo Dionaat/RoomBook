@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'dart:io';
 
@@ -27,10 +26,7 @@ class RoomViewModel extends ChangeNotifier {
   int _requestId = 0;
   bool _disposed = false;
 
-  Future<void> load({
-    bool reset = true,
-    String? query,
-  }) async {
+  Future<void> load({bool reset = true, String? query}) async {
     if (!reset && (loading || !hasMore)) return;
 
     final requestId = ++_requestId;
@@ -69,7 +65,8 @@ class RoomViewModel extends ChangeNotifier {
     } catch (e) {
       if (_disposed || requestId != _requestId) return;
 
-      offline = e is SocketException ||
+      offline =
+          e is SocketException ||
           e is TimeoutException ||
           e is http.ClientException;
 
@@ -77,7 +74,7 @@ class RoomViewModel extends ChangeNotifier {
         error = rooms.isEmpty
             ? 'Нет соединения с сервером.'
             : 'Нет соединения. Показан ранее '
-                'загруженный каталог.';
+                  'загруженный каталог.';
       } else {
         error = e.toString();
       }

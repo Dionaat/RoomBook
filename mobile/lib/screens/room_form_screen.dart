@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -11,8 +10,7 @@ class RoomFormScreen extends StatefulWidget {
   const RoomFormScreen({super.key, this.room});
 
   @override
-  State<RoomFormScreen> createState() =>
-      _RoomFormScreenState();
+  State<RoomFormScreen> createState() => _RoomFormScreenState();
 }
 
 class _RoomFormScreenState extends State<RoomFormScreen> {
@@ -30,18 +28,10 @@ class _RoomFormScreenState extends State<RoomFormScreen> {
   void initState() {
     super.initState();
 
-    name = TextEditingController(
-      text: widget.room?.name,
-    );
-    building = TextEditingController(
-      text: widget.room?.building,
-    );
-    capacity = TextEditingController(
-      text: widget.room?.capacity.toString(),
-    );
-    equipment = TextEditingController(
-      text: widget.room?.equipment,
-    );
+    name = TextEditingController(text: widget.room?.name);
+    building = TextEditingController(text: widget.room?.building);
+    capacity = TextEditingController(text: widget.room?.capacity.toString());
+    equipment = TextEditingController(text: widget.room?.equipment);
   }
 
   @override
@@ -88,11 +78,7 @@ class _RoomFormScreenState extends State<RoomFormScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          widget.room == null
-              ? 'Новая аудитория'
-              : 'Редактирование',
-        ),
+        title: Text(widget.room == null ? 'Новая аудитория' : 'Редактирование'),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -109,9 +95,7 @@ class _RoomFormScreenState extends State<RoomFormScreen> {
                   prefixIcon: Icon(Icons.meeting_room),
                 ),
                 validator: (v) =>
-                    v == null || v.trim().isEmpty
-                        ? 'Введите название'
-                        : null,
+                    v == null || v.trim().isEmpty ? 'Введите название' : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
@@ -123,9 +107,7 @@ class _RoomFormScreenState extends State<RoomFormScreen> {
                   prefixIcon: Icon(Icons.apartment),
                 ),
                 validator: (v) =>
-                    v == null || v.trim().isEmpty
-                        ? 'Введите корпус'
-                        : null,
+                    v == null || v.trim().isEmpty ? 'Введите корпус' : null,
               ),
               const SizedBox(height: 12),
               TextFormField(
@@ -136,10 +118,9 @@ class _RoomFormScreenState extends State<RoomFormScreen> {
                   labelText: 'Вместимость',
                   prefixIcon: Icon(Icons.groups),
                 ),
-                validator: (v) =>
-                    (int.tryParse(v ?? '') ?? 0) <= 0
-                        ? 'Введите положительное число'
-                        : null,
+                validator: (v) => (int.tryParse(v ?? '') ?? 0) <= 0
+                    ? 'Введите положительное число'
+                    : null,
               ),
               const SizedBox(height: 16),
               TextFormField(
@@ -155,22 +136,13 @@ class _RoomFormScreenState extends State<RoomFormScreen> {
               ),
               const SizedBox(height: 16),
               if (error != null)
-                Text(
-                  error!,
-                  style: const TextStyle(
-                    color: Colors.red,
-                  ),
-                ),
+                Text(error!, style: const TextStyle(color: Colors.red)),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
                   onPressed: saving ? null : save,
                   icon: const Icon(Icons.save),
-                  label: Text(
-                    saving
-                        ? 'Сохранение...'
-                        : 'Сохранить',
-                  ),
+                  label: Text(saving ? 'Сохранение...' : 'Сохранить'),
                 ),
               ),
             ],

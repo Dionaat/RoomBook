@@ -118,7 +118,6 @@ class RoomRepository {
     }
   }
 
-
   Future<void> saveRoom({
     int? id,
     required String name,
@@ -137,7 +136,6 @@ class RoomRepository {
       },
     );
   }
-
 
   Future<void> deleteRoom(int id, {int? accountId}) async {
     await api.request('DELETE', '/rooms/$id');
