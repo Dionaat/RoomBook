@@ -279,6 +279,11 @@ class _RoomDetailScreenState extends State<RoomDetailScreen> {
                           leading: const Icon(Icons.groups),
                           title: Text('${current.capacity} мест'),
                         ),
+                        ListTile(
+                          leading: const Icon(Icons.devices),
+                          title: const Text('Оборудование'),
+                          subtitle: Text(current.equipment),
+                        ),
                       ],
                     ),
                   ),

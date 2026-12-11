@@ -25,13 +25,13 @@ class RoomCreate(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     building: str = Field(min_length=1, max_length=100)
     capacity: int = Field(gt=0)
-
+    equipment: str = Field(default="Не указано", max_length=255)
 
 class RoomUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=1, max_length=100)
     building: str | None = Field(default=None, min_length=1, max_length=100)
     capacity: int | None = Field(default=None, gt=0)
-
+    equipment: str | None = Field(default=None, max_length=255)
 
 class BookingCreate(BaseModel):
     start_at: datetime
@@ -61,7 +61,7 @@ class RoomResponse(BaseModel):
     capacity: int
     created_at: datetime
     updated_at: datetime
-
+    equipment: str
 
 class RoomDetail(RoomResponse):
     bookings: list[BookingResponse] = Field(default_factory=list)

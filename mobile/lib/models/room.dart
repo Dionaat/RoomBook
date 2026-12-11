@@ -1,3 +1,4 @@
+
 import 'booking.dart';
 
 class Room {
@@ -5,6 +6,7 @@ class Room {
   final String name;
   final String building;
   final int capacity;
+  final String equipment;
   final List<Booking> bookings;
 
   Room({
@@ -12,6 +14,7 @@ class Room {
     required this.name,
     required this.building,
     required this.capacity,
+    this.equipment = 'Не указано',
     this.bookings = const [],
   });
 
@@ -21,8 +24,11 @@ class Room {
       name: json['name'],
       building: json['building'],
       capacity: json['capacity'],
+      equipment: json['equipment'] ?? 'Не указано',
       bookings: (json['bookings'] as List? ?? [])
-          .map((item) => Booking.fromJson(Map<String, dynamic>.from(item)))
+          .map((item) => Booking.fromJson(
+                Map<String, dynamic>.from(item),
+              ))
           .toList(),
     );
   }

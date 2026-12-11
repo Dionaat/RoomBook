@@ -118,18 +118,26 @@ class RoomRepository {
     }
   }
 
+
   Future<void> saveRoom({
     int? id,
     required String name,
     required String building,
     required int capacity,
+    String equipment = 'Не указано',
   }) async {
     await api.request(
       id == null ? 'POST' : 'PATCH',
       id == null ? '/rooms' : '/rooms/$id',
-      body: {'name': name, 'building': building, 'capacity': capacity},
+      body: {
+        'name': name,
+        'building': building,
+        'capacity': capacity,
+        'equipment': equipment,
+      },
     );
   }
+
 
   Future<void> deleteRoom(int id, {int? accountId}) async {
     await api.request('DELETE', '/rooms/$id');
